@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taylor Corbett — Writing Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f4efe6;
+    --paper-2:#efe8db;
+    --ink:#211c16;
+    --ink-soft:#5a5043;
+    --rust:#9a4a2f;
+    --rule:#d7cdba;
+    --display:"Fraunces",Georgia,serif;
+    --body:"Newsreader",Georgia,serif;
+    --mono:"Space Mono",ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  body{
+    background:var(--paper);color:var(--ink);font-family:var(--body);
+    font-size:19px;line-height:1.65;
+    background-image:radial-gradient(circle at 1px 1px, rgba(33,28,22,0.025) 1px, transparent 0);
+    background-size:22px 22px;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:clamp(48px,8vw,104px) clamp(22px,5vw,36px) 88px}
+
+  .rise{opacity:0;transform:translateY(14px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes rise{to{opacity:1;transform:translateY(0)}}
+  .d1{animation-delay:.05s}.d2{animation-delay:.16s}.d3{animation-delay:.28s}
+  .d4{animation-delay:.4s}.d5{animation-delay:.52s}
+
+  .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--rust);margin-bottom:30px}
+  h1{font-family:var(--display);font-weight:500;font-size:clamp(44px,9vw,76px);line-height:.98;letter-spacing:-.015em;margin-bottom:18px}
+  .role{font-family:var(--display);font-style:italic;font-weight:400;font-size:clamp(20px,3.4vw,25px);color:var(--ink-soft);margin-bottom:34px}
+  .lede{font-size:clamp(19px,2.3vw,21px);max-width:60ch}
+  .lede + .lede{margin-top:16px}
+
+  .divider{height:1px;background:var(--rule);margin:64px 0 0}
+  section{padding-top:52px}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:10px}
+  .sec-num{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--rust)}
+  .sec-meta{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--ink-soft);text-align:right}
+  h2{font-family:var(--display);font-weight:600;font-size:clamp(30px,5.2vw,42px);letter-spacing:-.01em;line-height:1.02;margin:6px 0 14px}
+  .sec-blurb{color:var(--ink-soft);max-width:58ch;margin-bottom:34px}
+  .sec-blurb strong{color:var(--ink);font-weight:500}
+
+  /* brief: goal / audience / results */
+  .brief{
+    background:var(--paper-2);border:1px solid var(--rule);border-top:3px solid var(--rust);
+    padding:26px 28px 24px;margin-bottom:40px;
+  }
+  .brief-row{display:grid;grid-template-columns:120px 1fr;gap:14px;padding:13px 0;border-top:1px solid var(--rule)}
+  .brief-row:first-child{border-top:0;padding-top:2px}
+  .brief-k{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);padding-top:4px}
+  .brief-v{font-size:17.5px;color:var(--ink)}
+  .brief-v .src{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--ink-soft);text-transform:uppercase;margin-bottom:9px}
+  .stat{font-family:var(--display);font-weight:600;color:var(--rust)}
+  @media (max-width:540px){.brief-row{grid-template-columns:1fr;gap:5px}.brief-k{padding-top:0}}
+
+  /* writing sample excerpt */
+  .sample{margin-bottom:30px;padding-left:20px;border-left:2px solid var(--rule);transition:border-color .35s}
+  .sample:hover{border-color:var(--rust)}
+  .s-label{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin-bottom:12px}
+  .s-label .subj{color:var(--ink-soft);text-transform:none;letter-spacing:.02em}
+  .s-copy{font-size:18px;color:var(--ink)}
+  .s-copy p{margin-bottom:11px}
+  .s-copy p:last-child{margin-bottom:0}
+  .s-copy .stat{font-weight:500}
+  .s-link{display:inline-block;margin-top:13px;font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rust);padding-bottom:2px;transition:color .25s}
+  .s-link:hover{color:var(--rust)}
+
+  /* piece list */
+  .piece{display:block;text-decoration:none;color:inherit;padding:22px 0;border-top:1px solid var(--rule);transition:padding-left .35s cubic-bezier(.2,.7,.2,1)}
+  .piece:last-of-type{border-bottom:1px solid var(--rule)}
+  .piece:hover{padding-left:14px}
+  .p-meta{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--rust);margin-bottom:8px}
+  .p-title{font-family:var(--display);font-weight:500;font-size:clamp(20px,3vw,24px);line-height:1.2;letter-spacing:-.005em;display:inline;
+    background-image:linear-gradient(var(--rust),var(--rust));background-size:0% 1px;background-position:0 100%;background-repeat:no-repeat;transition:background-size .4s cubic-bezier(.2,.7,.2,1)}
+  .piece:hover .p-title{background-size:100% 1px}
+  .p-arrow{font-family:var(--mono);color:var(--rust);opacity:0;margin-left:8px;transition:opacity .3s}
+  .piece:hover .p-arrow{opacity:1}
+  .p-desc{margin-top:9px;color:var(--ink-soft);font-size:17.5px;max-width:62ch}
+
+  .feature{background:var(--paper-2);border:1px solid var(--rule);border-left:3px solid var(--rust);padding:24px 26px;margin-bottom:32px}
+  .feature .p-meta{margin-bottom:9px}
+  .feature .p-title{font-size:clamp(21px,3.2vw,26px)}
+  .feature .p-desc{font-size:18px}
+  .feature a{color:inherit;text-decoration:none}
+
+  .coda{padding-top:48px}
+  .coda .sec-num{margin-bottom:8px;display:block}
+  .coda h3{font-family:var(--display);font-weight:500;font-style:italic;font-size:clamp(22px,3.6vw,27px);letter-spacing:-.005em;margin-bottom:16px}
+  .coda p{color:var(--ink-soft);max-width:62ch;font-size:18px}
+  .coda a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rust);padding-bottom:1px;transition:color .25s}
+  .coda a:hover{color:var(--rust)}
+
+  footer{margin-top:68px;padding-top:30px;border-top:1px solid var(--rule);display:flex;gap:26px;flex-wrap:wrap;align-items:center;font-family:var(--mono);font-size:12.5px;letter-spacing:.04em}
+  footer a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule);padding-bottom:2px;transition:border-color .3s,color .3s}
+  footer a:hover{color:var(--rust);border-color:var(--rust)}
+  .foot-note{color:var(--ink-soft);margin-left:auto;font-size:11.5px}
+  @media (max-width:560px){.foot-note{margin-left:0;width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker rise d1">Selected Writing &nbsp;·&nbsp; Bandera County, Texas</div>
+    <h1 class="rise d2">Taylor Corbett</h1>
+    <div class="role rise d3">Content marketing &amp; writing</div>
+    <p class="lede rise d4">Taylor is a content marketing manager at HeroDevs. She runs a one-person content function covering open source security and end-of-life software — product launches, blog, email, LinkedIn, and a monthly newsletter.</p>
+    <p class="lede rise d5">The beat is unforgiving on accuracy. Every CVE, version number, and deadline has to be right before it ships.</p>
+  </header>
+
+  <div class="divider rise d5"></div>
+
+  <!-- PRODUCT LAUNCHES -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-num">01 — Product Launches</span>
+      <span class="sec-meta">HeroDevs · EOL DS</span>
+    </div>
+    <h2>Launching a New Category</h2>
+    <p class="sec-blurb">I led the launch of <strong>EOL DS</strong>, HeroDevs' free End-of-Life Detection Scanner, across email, Product Hunt, social, web, and conference. The hard part wasn't the product — it was naming a category that didn't exist yet: the gap a CVE scanner can't see. Three samples from that launch follow, in three different channels.</p>
+
+    <div class="brief">
+      <div class="brief-row">
+        <span class="brief-k">Goal</span>
+        <span class="brief-v">Establish "EOL detection" as a category separate from CVE and SCA scanning, and drive free-tier adoption of the scanner.</span>
+      </div>
+      <div class="brief-row">
+        <span class="brief-k">Audience</span>
+        <span class="brief-v">Developers and AppSec / DevSecOps teams, plus the engineering and security leaders who own dependency risk.</span>
+      </div>
+      <div class="brief-row">
+        <span class="brief-k">Results</span>
+        <span class="brief-v">
+          <span class="src">Content program · Q1 2026 · GA4, LinkedIn, Semrush</span>
+          The EOL &amp; CVE pillar this launch feeds drives <span class="stat">68.5%</span> of HeroDevs blog traffic. Across the quarter the content function produced <span class="stat">25,688</span> blog views, <span class="stat">16,737</span> unique readers, and <span class="stat">1.6M</span> LinkedIn impressions. HeroDevs ranks <span class="stat">#1</span> for share of voice across 130 category queries in AI search, at <span class="stat">95.2%</span> positive sentiment. <span style="color:var(--ink-soft)">(Launch-specific conversion data sits in HubSpot.)</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="sample">
+      <div class="s-label">Launch Announcement · Social + Web</div>
+      <div class="s-copy">
+        <p><strong>EOL Detection Suite is live.</strong> For years we've patched software long after its maintainers moved on, and we kept seeing the same pattern: teams didn't know they were running end-of-life dependencies until something broke. Their scanners flagged CVEs. They didn't flag the condition that makes those CVEs permanent — no one is providing fixes anymore.</p>
+        <p>One scan: <span class="stat">2,738 packages analyzed. 272 end-of-life. 15 with active, unpatched vulnerabilities.</span> Because you can't fix what you can't see.</p>
+      </div>
+    </div>
+
+    <div class="sample">
+      <div class="s-label">Launch Email · <span class="subj">Subject: "We're on Product Hunt today"</span></div>
+      <div class="s-copy">
+        <p>EOL DS is live on Product Hunt. If you haven't used it: it's our free dependency scanner. Point it at your project, get a list of what's end-of-life or about to be. No signup gymnastics, no upsell wall. Built because tracking EOL across Angular, Node, Spring, and everything else shouldn't require a spreadsheet and a prayer.</p>
+        <p>If you've actually run it on something, a comment on the post matters more than the upvote.</p>
+      </div>
+      <a class="s-link" href="https://www.producthunt.com/products/eol-dataset" target="_blank" rel="noopener">View the Product Hunt launch ↗</a>
+    </div>
+
+    <div class="sample">
+      <div class="s-label">Landing Page · herodevs.com/eol-dataset</div>
+      <div class="s-copy">
+        <p><strong>Zero CVEs doesn't mean zero risk.</strong> When open source software goes end-of-life, CVE reporting stops. Maintainers move on. Security researchers stop looking. Your scanner keeps returning clean results — not because the code is safe, but because no one is watching it anymore.</p>
+      </div>
+      <a class="s-link" href="https://www.herodevs.com/eol-dataset/overview" target="_blank" rel="noopener">View the landing page ↗</a>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- SELECTED WRITING -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-num">02 — Selected Writing</span>
+      <span class="sec-meta">HeroDevs · 2023–Present<br>Content Marketing Manager</span>
+    </div>
+    <h2>Open Source Security</h2>
+    <p class="sec-blurb">Beyond launches, I own the ongoing content program — <strong>CVE round-ups, EOL migration guides, compliance explainers, and thought leadership</strong> across Spring, Angular, Node.js, Tomcat, and more. Selected pieces below.</p>
+
+    <div class="feature">
+      <div class="p-meta">Newsletter · LinkedIn · Monthly</div>
+      <a href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7297750400332414976" target="_blank" rel="noopener">
+        <span class="p-title">The OSS Security Brief</span>
+      </a>
+      <p class="p-desc">A monthly read on end-of-life software, fresh CVEs, and supply-chain breaches, written for engineers and the people who answer to them. Reported, sourced, and edited solo every month.</p>
+    </div>
+
+    <a class="piece" href="https://www.herodevs.com/blog-posts/angular-v19-goes-eol-may-19-angular-22-is-coming-the-same-month-here-is-how-to-navigate-both" target="_blank" rel="noopener">
+      <div class="p-meta">EOL Strategy · HeroDevs</div>
+      <span class="p-title">Angular v19 Goes EOL May 19. Angular 22 Is Coming the Same Month. Here Is How to Navigate Both.<span class="p-arrow">↗</span></span>
+      <p class="p-desc">An end-of-life deadline and a major-version migration landing in the same window. How teams several versions behind plan a path that can run 12 to 18 months.</p>
+    </a>
+
+    <a class="piece" href="https://www.herodevs.com/blog-posts/spring-ai-2-0-is-coming-soon-your-boot-4-0-migration-does-not-have-to-start-tomorrow" target="_blank" rel="noopener">
+      <div class="p-meta">Migration · HeroDevs</div>
+      <span class="p-title">Spring AI 2.0 Is Coming Soon. Your Boot 4.0 Migration Does Not Have to Start Tomorrow.<span class="p-arrow">↗</span></span>
+      <p class="p-desc">What teams on Spring Boot 3.x actually need to know about the Boot 4.0 requirement — the real migration scope, and how to approach it without putting production at risk.</p>
+    </a>
+
+    <a class="piece" href="https://medium.com/@taylor_3437/what-two-years-of-watching-tech-debt-taught-me-and-why-angulars-latest-cves-prove-the-point-8494ef22aa01" target="_blank" rel="noopener">
+      <div class="p-meta">Essay · Medium</div>
+      <span class="p-title">What Two Years of Watching Tech Debt Taught Me<span class="p-arrow">↗</span></span>
+      <p class="p-desc">A first-person piece on why teams keep getting blindsided by vulnerabilities in old code — and why, by now, they shouldn't be surprised.</p>
+    </a>
+  </section>
+
+  <!-- JOURNALISM CODA -->
+  <div class="coda">
+    <span class="sec-num">Before Tech</span>
+    <h3>Local news, Waco — 2016–2021</h3>
+    <p>Five years at KXXV (Scripps), the ABC affiliate in Central Texas, rising from digital content manager to news director. Daily breaking news, courts, crime, and city government, on deadline. That's where the habit started: strip the voice, check the facts, ship it clean. A few clips — a <a href="https://www.kxxv.com/story/37235278/city-of-waco-investigating-situation-where-payment-information-for-water-bills-was-not-properly-protected" target="_blank" rel="noopener">city data-security story</a> (an early version of the current beat), a <a href="https://www.kxxv.com/story/31594018/man-charged-with-wifes-murder-23-years-later" target="_blank" rel="noopener">cold-case murder charge</a>, and a <a href="https://www.kxxv.com/story/39907028/charlotte-russe-filing-for-bankruptcy-waco-store-closing" target="_blank" rel="noopener">retail bankruptcy</a> read for local impact.</p>
+  </div>
+
+  <footer>
+    <a href="https://www.linkedin.com/in/taylor-corbett-ba938674/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://medium.com/@taylor_3437" target="_blank" rel="noopener">Medium</a>
+    <span class="foot-note">Last updated June 2026</span>
+  </footer>
+
+</div>
+</body>
+</html>
